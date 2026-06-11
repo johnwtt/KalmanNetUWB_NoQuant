@@ -1,0 +1,101 @@
+Training stats saved to training_stats.json
+
+--- Training on test1.csv ---
+[TruncBPTT epoch 001] train RMSE: 62.1819 | MAE: 44.0724
+[TruncBPTT epoch 002] train RMSE: 46.8011 | MAE: 36.4477
+[TruncBPTT epoch 003] train RMSE: 45.4040 | MAE: 36.1292
+[TruncBPTT epoch 004] train RMSE: 45.1276 | MAE: 36.0111
+[TruncBPTT epoch 005] train RMSE: 45.0922 | MAE: 35.9829
+[TruncBPTT epoch 006] train RMSE: 44.9939 | MAE: 35.8803
+[TruncBPTT epoch 007] train RMSE: 44.8922 | MAE: 35.7387
+[TruncBPTT epoch 008] train RMSE: 44.7442 | MAE: 35.5300
+[TruncBPTT epoch 009] train RMSE: 44.6085 | MAE: 35.3467
+[TruncBPTT epoch 010] train RMSE: 44.3053 | MAE: 34.9208
+[TruncBPTT epoch 011] train RMSE: 43.8446 | MAE: 34.3604
+[TruncBPTT epoch 012] train RMSE: 42.5108 | MAE: 32.9447
+[TruncBPTT epoch 013] train RMSE: 41.6794 | MAE: 32.2934
+[TruncBPTT epoch 014] train RMSE: 41.5117 | MAE: 32.2720
+[TruncBPTT epoch 015] train RMSE: 40.3139 | MAE: 31.2712
+[TruncBPTT epoch 016] train RMSE: 40.1396 | MAE: 31.0716
+[TruncBPTT epoch 017] train RMSE: 39.8895 | MAE: 30.7726
+[TruncBPTT epoch 018] train RMSE: 39.6722 | MAE: 30.3385
+[TruncBPTT epoch 019] train RMSE: 39.5373 | MAE: 30.4273
+[TruncBPTT epoch 020] train RMSE: 39.2405 | MAE: 30.0558
+[TruncBPTT epoch 021] train RMSE: 39.8048 | MAE: 30.4087
+[TruncBPTT epoch 022] train RMSE: 39.5669 | MAE: 30.1692
+[TruncBPTT epoch 023] train RMSE: 41.0189 | MAE: 31.3849
+[TruncBPTT epoch 024] train RMSE: 42.2418 | MAE: 31.8473
+[TruncBPTT epoch 025] train RMSE: 40.4791 | MAE: 30.8870
+[TruncBPTT epoch 026] train RMSE: 40.5456 | MAE: 30.9511
+[TruncBPTT epoch 027] train RMSE: 40.4266 | MAE: 30.8761
+[TruncBPTT epoch 028] train RMSE: 40.1896 | MAE: 30.7178
+[TruncBPTT epoch 029] train RMSE: 40.4680 | MAE: 31.0244
+[TruncBPTT epoch 030] train RMSE: 40.4459 | MAE: 30.9607
+
+--- Training on test2.csv ---
+[TruncBPTT epoch 001] train RMSE: 40.7014 | MAE: 29.2406
+[TruncBPTT epoch 002] train RMSE: 41.3590 | MAE: 29.6271
+[TruncBPTT epoch 003] train RMSE: 39.3793 | MAE: 28.2104
+[TruncBPTT epoch 004] train RMSE: 40.4781 | MAE: 28.8819
+[TruncBPTT epoch 005] train RMSE: 40.1970 | MAE: 28.6262
+[TruncBPTT epoch 006] train RMSE: 39.8230 | MAE: 28.3536
+[TruncBPTT epoch 007] train RMSE: 39.1994 | MAE: 27.8977
+[TruncBPTT epoch 008] train RMSE: 39.1365 | MAE: 27.8471
+[TruncBPTT epoch 009] train RMSE: 39.1152 | MAE: 27.8427
+[TruncBPTT epoch 010] train RMSE: 38.6983 | MAE: 27.6112
+[TruncBPTT epoch 011] train RMSE: 38.9905 | MAE: 27.7505
+[TruncBPTT epoch 012] train RMSE: 39.0727 | MAE: 27.8588
+[TruncBPTT epoch 013] train RMSE: 39.8253 | MAE: 28.2315
+[TruncBPTT epoch 014] train RMSE: 39.1525 | MAE: 27.7953
+[TruncBPTT epoch 015] train RMSE: 39.4343 | MAE: 27.9765
+[TruncBPTT epoch 016] train RMSE: 39.0756 | MAE: 27.8649
+[TruncBPTT epoch 017] train RMSE: 39.2308 | MAE: 28.0598
+[TruncBPTT epoch 018] train RMSE: 40.4542 | MAE: 28.8262
+[TruncBPTT epoch 019] train RMSE: 39.6974 | MAE: 28.0996
+[TruncBPTT epoch 020] train RMSE: 39.0333 | MAE: 27.8059
+[TruncBPTT epoch 021] train RMSE: 40.8014 | MAE: 28.7294
+[TruncBPTT epoch 022] train RMSE: 40.1422 | MAE: 28.2924
+[TruncBPTT epoch 023] train RMSE: 38.7936 | MAE: 27.4338
+[TruncBPTT epoch 024] train RMSE: 39.3780 | MAE: 27.8077
+[TruncBPTT epoch 025] train RMSE: 38.8916 | MAE: 27.4795
+[TruncBPTT epoch 026] train RMSE: 39.4868 | MAE: 27.8020
+[TruncBPTT epoch 027] train RMSE: 38.6943 | MAE: 27.1894
+[TruncBPTT epoch 028] train RMSE: 37.8600 | MAE: 26.8094
+[TruncBPTT epoch 029] train RMSE: 37.4639 | MAE: 26.4407
+[TruncBPTT epoch 030] train RMSE: 38.6693 | MAE: 27.1764
+
+--- Training on test3.csv ---
+[TruncBPTT epoch 001] train RMSE: 43.5788 | MAE: 33.9690
+[TruncBPTT epoch 002] train RMSE: 43.8220 | MAE: 34.2036
+[TruncBPTT epoch 003] train RMSE: 42.4188 | MAE: 33.3175
+[TruncBPTT epoch 004] train RMSE: 42.8175 | MAE: 33.6996
+[TruncBPTT epoch 005] train RMSE: 42.8490 | MAE: 33.6072
+[TruncBPTT epoch 006] train RMSE: 43.4938 | MAE: 34.1266
+[TruncBPTT epoch 007] train RMSE: 42.2668 | MAE: 33.2792
+[TruncBPTT epoch 008] train RMSE: 42.4396 | MAE: 33.4260
+[TruncBPTT epoch 009] train RMSE: 42.9390 | MAE: 33.8439
+[TruncBPTT epoch 010] train RMSE: 42.8918 | MAE: 33.7819
+[TruncBPTT epoch 011] train RMSE: 44.2312 | MAE: 34.4513
+[TruncBPTT epoch 012] train RMSE: 42.4157 | MAE: 33.4749
+[TruncBPTT epoch 013] train RMSE: 42.8009 | MAE: 33.5331
+[TruncBPTT epoch 014] train RMSE: 42.8998 | MAE: 33.9842
+[TruncBPTT epoch 015] train RMSE: 42.8041 | MAE: 33.8379
+[TruncBPTT epoch 016] train RMSE: 42.3832 | MAE: 33.6704
+[TruncBPTT epoch 017] train RMSE: 41.3196 | MAE: 32.8192
+[TruncBPTT epoch 018] train RMSE: 42.7075 | MAE: 33.7897
+[TruncBPTT epoch 019] train RMSE: 44.1205 | MAE: 34.1888
+[TruncBPTT epoch 020] train RMSE: 44.6716 | MAE: 34.9703
+[TruncBPTT epoch 021] train RMSE: 44.4616 | MAE: 34.9182
+[TruncBPTT epoch 022] train RMSE: 41.9597 | MAE: 33.0479
+[TruncBPTT epoch 023] train RMSE: 41.9246 | MAE: 33.2498
+[TruncBPTT epoch 024] train RMSE: 42.4597 | MAE: 33.2168
+[TruncBPTT epoch 025] train RMSE: 43.9687 | MAE: 34.3322
+[TruncBPTT epoch 026] train RMSE: 42.6235 | MAE: 33.6201
+[TruncBPTT epoch 027] train RMSE: 42.0713 | MAE: 33.2815
+[TruncBPTT epoch 028] train RMSE: 45.3599 | MAE: 34.9490
+[TruncBPTT epoch 029] train RMSE: 44.7747 | MAE: 34.6929
+[TruncBPTT epoch 030] train RMSE: 47.8972 | MAE: 36.5793
+
+Mean Training RMSE across files: 41.79 mm
+Mean Training MAE across files: 31.65 mm
+Model saved to trained_kalmannet.pth
