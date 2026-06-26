@@ -11,6 +11,7 @@ sys.path.insert(0, str(project_root))
 
 from algos.kalmannet.kalmannet_arch1 import KalmanNetArch1, KNetArch1Args
 from algos.kalmannet.custom_dataset_sysmodel import CustomDatasetSysModel
+from scripts.model_utils import get_latest_model
 
 def load_test_data(csv_path, stats_path="training_stats.json"):
     df = pd.read_csv(csv_path)
@@ -31,7 +32,7 @@ def load_test_data(csv_path, stats_path="training_stats.json"):
     
     return torch.FloatTensor(Y_norm), X_gt, Y_raw, (X_mean, X_std)
 
-def evaluate_and_plot(csv_path, model_path="trained_kalmannet.pth"):
+def evaluate_and_plot(csv_path, model_path=None):
     device = torch.device('cpu')
     
     # Load data
@@ -39,8 +40,14 @@ def evaluate_and_plot(csv_path, model_path="trained_kalmannet.pth"):
     
     # Initialize model
     sys_model = CustomDatasetSysModel.build()
-    kn = KalmanNetArch1(feature_set=["F1", "F3", "F4"])
-    kn.NNBuild(sys_model, KNetArch1Args(use_cuda=False, n_batch=1, hidden_mult=32, n_gru_layers=2))
+    kn = KalmanNetArch1(feature_set=["F1", "F2", "F3", "F4"])
+    kn.NNBuild(sys_model, KNetArch1Args(use_cuda=False, n_batch=1, hidden_mult=128, n_gru_layers=2, enable_nan_guards=True, kgain_sigmoid=True))
+    if model_path is None:
+        model_path = get_latest_model(directory=str(project_root), prefix="trained_kalmannet")
+        if model_path is None:
+            print("Model weights not found. Exiting.")
+            return
+
     kn.load_state_dict(torch.load(model_path, map_location=device))
     kn.eval()
     

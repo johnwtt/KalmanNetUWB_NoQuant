@@ -11,6 +11,7 @@ sys.path.insert(0, str(project_root))
 from algos.kalmannet.kalmannet_arch1 import KalmanNetArch1, KNetArch1Args
 from algos.kalmannet.train_truncated import train_kalmannet_truncated_bptt, TruncBPTTCfg
 from algos.kalmannet.custom_dataset_sysmodel import CustomDatasetSysModel
+from scripts.model_utils import save_versioned_model
 
 def load_all_training_data(training_files):
     all_X = []
@@ -78,7 +79,7 @@ def main():
     # Initialize model with slightly more capacity
     sys_model = CustomDatasetSysModel.build()
     kn = KalmanNetArch1(feature_set=["F1", "F2", "F3", "F4"]) # Use all features
-    kn.NNBuild(sys_model, KNetArch1Args(use_cuda=False, n_batch=len(training_files), hidden_mult=64, n_gru_layers=2))
+    kn.NNBuild(sys_model, KNetArch1Args(use_cuda=False, n_batch=len(training_files), hidden_mult=128, n_gru_layers=2, enable_nan_guards=True, kgain_sigmoid=True))
     
     X_mean = torch.FloatTensor(global_stats[0]).to(kn.device)
     X_std = torch.FloatTensor(global_stats[1]).to(kn.device)
@@ -90,19 +91,18 @@ def main():
         Y_train_long=Y_train.numpy(),
         batch_size=len(training_files),
         cfg=TruncBPTTCfg(
-            epochs=150, 
-            lr=5e-5, 
-            weight_decay=1e-3, # Regularization
-            grad_clip=0.05, 
-            chunk_len=50,
-            stride=25,
+            epochs=250, 
+            lr=5e-4, 
+            weight_decay=1e-4, # Reduced to fit better
+            grad_clip=0.1, 
+            chunk_len=500,
+            stride=100,
         ),
         denormalize_fn=lambda x, keep_grad: denormalize(x, X_mean, X_std, keep_grad)
     )
     
     # Save the trained model
-    model_path = Path("trained_kalmannet.pth")
-    torch.save(kn.state_dict(), model_path)
+    model_path = save_versioned_model(kn.state_dict(), directory=".", prefix="trained_kalmannet")
     print(f"Model saved to {model_path}")
 
 if __name__ == "__main__":

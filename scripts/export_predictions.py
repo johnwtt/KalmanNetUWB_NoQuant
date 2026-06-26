@@ -11,6 +11,7 @@ sys.path.insert(0, str(project_root))
 
 from algos.kalmannet.kalmannet_arch1 import KalmanNetArch1, KNetArch1Args
 from algos.kalmannet.custom_dataset_sysmodel import CustomDatasetSysModel
+from scripts.model_utils import get_latest_model
 
 def main():
     # 1. Load stats
@@ -28,9 +29,9 @@ def main():
     kn = KalmanNetArch1(feature_set=["F1", "F3", "F4"])
     kn.NNBuild(sys_model, KNetArch1Args(use_cuda=False, n_batch=1, hidden_mult=10, n_gru_layers=1))
     
-    model_path = Path("Test1 new para/trained_kalmannet.pth")
-    if not model_path.exists():
-        print(f"Error: {model_path} not found.")
+    model_path = get_latest_model(directory=str(project_root), prefix="trained_kalmannet")
+    if model_path is None or not Path(model_path).exists():
+        print("Model weights not found.")
         return
     kn.load_state_dict(torch.load(model_path, map_location=torch.device('cpu')))
     kn.eval()

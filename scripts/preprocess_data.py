@@ -76,6 +76,9 @@ def parse_line(line, last_timestamp):
         return None, None
         
     pos = lse_trilateration(distances)
+    if not np.isnan(pos).any():
+        if pos[0] < -2000 or pos[0] > 8000 or pos[1] < -2000 or pos[1] > 8000:
+            return timestamp, np.array([np.nan, np.nan])
     return timestamp, pos
 
 def process_file(input_path, output_path, window_size=5):

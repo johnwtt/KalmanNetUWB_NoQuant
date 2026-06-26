@@ -16,6 +16,7 @@ class KNetArch1Args:
     feat_norm_eps: float = 1e-3
     enable_nan_guards: bool = False
     kgain_tanh_scale: float = 1.0
+    kgain_sigmoid: bool = False
 
 
 def safe_unit_norm(x: torch.Tensor, eps: float) -> torch.Tensor:
@@ -133,9 +134,12 @@ class KalmanNetArch1(nn.Module):
         
         kg_vec = self.fc_out(out[0])                # [B, m*n]
         
-        s = float(self.args.kgain_tanh_scale)
-        if s and s > 0:
-            kg_vec = torch.tanh(kg_vec) * s
+        if self.args.kgain_sigmoid:
+            kg_vec = torch.sigmoid(kg_vec)
+        else:
+            s = float(self.args.kgain_tanh_scale)
+            if s and s > 0:
+                kg_vec = torch.tanh(kg_vec) * s
                     # [B,m*n]
         self.KGain = kg_vec.view(self.batch_size, self.m, self.n)
 

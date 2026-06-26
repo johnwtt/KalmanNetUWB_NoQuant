@@ -1,1 +1,2 @@
 gemini --resume 863f5d65-315d-4f0f-8def-9d9ac2e8b914    
+agy --conversation=713555f7-0c70-4750-8bc2-6216da9bf3e6 

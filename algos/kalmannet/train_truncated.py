@@ -62,6 +62,7 @@ def train_kalmannet_truncated_bptt(
     dl = DataLoader(ds, batch_size=batch_size, shuffle=True, drop_last=True)
 
     opt = torch.optim.Adam(model.parameters(), lr=cfg.lr, weight_decay=cfg.weight_decay)
+    scheduler = torch.optim.lr_scheduler.ReduceLROnPlateau(opt, mode='min', factor=0.5, patience=10)
     model.train()
 
     epoch_rmse = []
@@ -99,7 +100,14 @@ def train_kalmannet_truncated_bptt(
                 X_true_phys = denormalize_fn(X_true, keep_grad=True)
                 
                 # Use Huber loss (SmoothL1) for stability on physical units
-                loss = torch.nn.functional.huber_loss(X_hat_phys, X_true_phys, delta=100.0)
+                huber_loss = torch.nn.functional.huber_loss(X_hat_phys, X_true_phys, delta=100.0)
+                
+                # Smoothness penalty: Use gentle L1 absolute distance so gradients don't explode
+                velocity_hat = X_hat_phys[:, 1:, :] - X_hat_phys[:, :-1, :]
+                smoothness_penalty = torch.mean(torch.abs(velocity_hat))
+                
+                # Nudge it gently (0.01 weight)
+                loss = huber_loss + (0.01 * smoothness_penalty)
                 
                 # Metrics for logging
                 with torch.no_grad():
@@ -119,7 +127,20 @@ def train_kalmannet_truncated_bptt(
             loss.backward()
             if cfg.grad_clip and cfg.grad_clip > 0:
                 torch.nn.utils.clip_grad_norm_(model.parameters(), cfg.grad_clip)
-            opt.step()
+            
+            # Extra guard: check if parameters are finite before step
+            params_finite = True
+            for p in model.parameters():
+                if not torch.isfinite(p).all():
+                    params_finite = False
+                    break
+            
+            if params_finite:
+                opt.step()
+            else:
+                print("WARNING: Non-finite parameters detected, skipping step!")
+                opt.zero_grad()
+                continue
 
             losses.append(rmse.item())
             maes.append(mae.item())
@@ -128,6 +149,10 @@ def train_kalmannet_truncated_bptt(
         ep_mae = float(np.mean(maes)) if len(maes) else float("nan")
         epoch_rmse.append(ep_rmse)
         epoch_mae.append(ep_mae)
+        
+        # Step the scheduler
+        scheduler.step(ep_rmse)
+        
         print(f"[TruncBPTT epoch {ep+1:03d}] train RMSE: {ep_rmse:.4f} | MAE: {ep_mae:.4f}")
     
     return np.mean(epoch_rmse), np.mean(epoch_mae)
